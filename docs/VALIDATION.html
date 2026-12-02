@@ -8,34 +8,34 @@
 <table>
 <thead>
 <tr>
-  <th>Classe de tests</th>
-  <th style="text-align:right">Tests</th>
-  <th style="text-align:right">Échecs</th>
-  <th style="text-align:right">Erreurs</th>
-  <th style="text-align:right">Ignorés</th>
+<th>Classe de tests</th>
+<th style="text-align: right;">Tests</th>
+<th style="text-align: right;">Échecs</th>
+<th style="text-align: right;">Erreurs</th>
+<th style="text-align: right;">Ignorés</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>ConflictPoliciesTest</td>
-  <td style="text-align:right">26</td>
-  <td style="text-align:right">0</td>
-  <td style="text-align:right">0</td>
-  <td style="text-align:right">0</td>
+<td>ConflictPoliciesTest</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-  <td>ElaborationIntegrationTest</td>
-  <td style="text-align:right">1</td>
-  <td style="text-align:right">0</td>
-  <td style="text-align:right">0</td>
-  <td style="text-align:right">0</td>
+<td>ElaborationIntegrationTest</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-  <td>ReservationIntegrationTest</td>
-  <td style="text-align:right">32</td>
-  <td style="text-align:right">0</td>
-  <td style="text-align:right">0</td>
-  <td style="text-align:right">0</td>
+<td>ReservationIntegrationTest</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
@@ -59,7 +59,7 @@
 <li>Journal de console navigateur : aucune erreur capturée pendant ces parcours.</li>
 </ul>
 <p>Captures : <a href="validation/interface-reservation.jpg">réservation</a>, <a href="validation/interface-operateur.jpg">espace opérateur</a>.</p>
-<p><img src="validation/interface-reservation.jpg" alt="Réservation confirmée dans l'interface" /></p>
+<p><img alt="Réservation confirmée dans l'interface" src="validation/interface-reservation.jpg" /></p>
 <h2>Script de démonstration HTTP</h2>
 <p><code>scripts/demo-api.ps1</code> a été exécuté contre le serveur de test et termine avec le code 0 :</p>
 <ol>
@@ -71,16 +71,46 @@
 <li>Les deux réservations créées par le script sont annulées dans le nettoyage.</li>
 </ol>
 <p>Le JavaScript de l'interface a également passé <code>node --check</code>. Les liens locaux et le contenu de l'archive sont contrôlés au moment de l'emballage.</p>
-<h2>Empreinte du binaire livré</h2>
-<p>SHA-256 de <code>chargeslot.jar</code> :</p>
+<h2>Empreinte du JAR de la livraison locale (25 novembre 2026)</h2>
+<p>SHA-256 de <code>chargeslot.jar</code> (le dépôt ne versionne pas le JAR ; il est reconstruit par <code>mvnw verify</code>) :</p>
 <pre><code class="language-text">6c809ee7427b1b443cf4e0fd943e8a0aa6abb8515a46206a0dfbd63a78f816ac
 </code></pre>
-<h2>Éléments restant à faire par les personnes concernées</h2>
+<h2>Intégration continue GitHub Actions (2 décembre 2026)</h2>
+<p>Le workflow <code>.github/workflows/ci.yml</code> (Temurin 21, <code>./mvnw verify</code>) s'exécute sur chaque push et chaque pull request.</p>
+<p>Le 25 novembre, la CI échouait sur les branches UC1, UC2, UC4, UC5, UC6 et interface : elles avaient été créées sans le code de UC3 (erreurs de compilation). Correction : fusion de UC3 dans <code>main</code>, puis fusion de <code>main</code> dans chaque branche dans l'ordre de dépendance, et fusion par pull request après CI verte.</p>
+<table>
+<thead>
+<tr>
+<th>Jalon</th>
+<th>Commit de <code>main</code></th>
+<th>Run GitHub Actions</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v0.1-elaboration</code> (UC3 + UC2)</td>
+<td><code>70a68f1</code></td>
+<td><a href="https://github.com/KhOussamaa/chargeslot/actions/runs/46777254840">46777254840</a></td>
+<td>Succès (27 tests)</td>
+</tr>
+<tr>
+<td><code>v0.2-construction</code> (six UC)</td>
+<td><code>beb2d6e</code></td>
+<td><a href="https://github.com/KhOussamaa/chargeslot/actions/runs/46778059962">46778059962</a></td>
+<td>Succès (27 tests)</td>
+</tr>
+<tr>
+<td>PR #14 (interface + tests d'intégration complets)</td>
+<td>-</td>
+<td><a href="https://github.com/KhOussamaa/chargeslot/actions/runs/46778270786">46778270786</a></td>
+<td>Succès (59 tests)</td>
+</tr>
+</tbody>
+</table>
+<p>Le run de l'état final (<code>v1.0.0</code>) est indiqué dans le compte rendu.</p>
+<h2>Élément restant</h2>
 <ul>
-<li>Git/GitHub : initialisation ou import dans le dépôt d'équipe, tickets, branches, PR, tableau, milestones et tags.</li>
-<li>Exécuter et constater la CI <strong>distante</strong> après publication ; le YAML est fourni mais n'a pas été lancé sur GitHub.</li>
-<li>Renseigner les vrais noms des membres et faire réaliser la revue par <strong>une autre équipe</strong>.</li>
-<li>Traiter leurs retours et valider les jalons avec les personnes concernées.</li>
+<li>Revue par <strong>une autre équipe</strong> : grille <a href="REVUE-CROISEE.html">REVUE-CROISEE.md</a>, suivi dans l'<a href="https://github.com/KhOussamaa/chargeslot/issues/13">issue #13</a>. Le milestone <code>4-transition-release</code> reste ouvert jusqu'à son traitement.</li>
 </ul>
-<p>La génération de cette livraison ne certifie pas ces actions externes comme déjà faites.</p>
-</main><footer>TP1 · Processus unifié et approches agiles · Livraison locale du 25 novembre 2026</footer></body></html>
+</main><footer>TP1 · Processus unifié et approches agiles · Mise à jour du 2 décembre 2026</footer></body></html>

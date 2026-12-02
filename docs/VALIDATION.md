@@ -59,19 +59,28 @@ Captures : [réservation](validation/interface-reservation.jpg), [espace opérat
 
 Le JavaScript de l'interface a également passé `node --check`. Les liens locaux et le contenu de l'archive sont contrôlés au moment de l'emballage.
 
-## Empreinte du binaire livré
+## Empreinte du JAR de la livraison locale (25 novembre 2026)
 
-SHA-256 de `chargeslot.jar` :
+SHA-256 de `chargeslot.jar` (le dépôt ne versionne pas le JAR ; il est reconstruit par `mvnw verify`) :
 
 ```text
 6c809ee7427b1b443cf4e0fd943e8a0aa6abb8515a46206a0dfbd63a78f816ac
 ```
 
-## Éléments restant à faire par les personnes concernées
+## Intégration continue GitHub Actions (2 décembre 2026)
 
-- Git/GitHub : initialisation ou import dans le dépôt d'équipe, tickets, branches, PR, tableau, milestones et tags.
-- Exécuter et constater la CI **distante** après publication ; le YAML est fourni mais n'a pas été lancé sur GitHub.
-- Renseigner les vrais noms des membres et faire réaliser la revue par **une autre équipe**.
-- Traiter leurs retours et valider les jalons avec les personnes concernées.
+Le workflow `.github/workflows/ci.yml` (Temurin 21, `./mvnw verify`) s'exécute sur chaque push et chaque pull request.
 
-La génération de cette livraison ne certifie pas ces actions externes comme déjà faites.
+Le 25 novembre, la CI échouait sur les branches UC1, UC2, UC4, UC5, UC6 et interface : elles avaient été créées sans le code de UC3 (erreurs de compilation). Correction : fusion de UC3 dans `main`, puis fusion de `main` dans chaque branche dans l'ordre de dépendance, et fusion par pull request après CI verte.
+
+| Jalon | Commit de `main` | Run GitHub Actions | Résultat |
+|---|---|---|---|
+| `v0.1-elaboration` (UC3 + UC2) | `70a68f1` | [46777254840](https://github.com/KhOussamaa/chargeslot/actions/runs/46777254840) | Succès (27 tests) |
+| `v0.2-construction` (six UC) | `beb2d6e` | [46778059962](https://github.com/KhOussamaa/chargeslot/actions/runs/46778059962) | Succès (27 tests) |
+| PR #14 (interface + tests d'intégration complets) | - | [46778270786](https://github.com/KhOussamaa/chargeslot/actions/runs/46778270786) | Succès (59 tests) |
+
+Le run de l'état final (`v1.0.0`) est indiqué dans le compte rendu.
+
+## Élément restant
+
+- Revue par **une autre équipe** : grille [REVUE-CROISEE.md](REVUE-CROISEE.md), suivi dans l'[issue #13](https://github.com/KhOussamaa/chargeslot/issues/13). Le milestone `4-transition-release` reste ouvert jusqu'à son traitement.

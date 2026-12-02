@@ -1,9 +1,9 @@
 # Grille de revue croisée par une autre équipe
 
-**État : NON RÉALISÉE.** Ce document est un support à remplir, pas une preuve de revue. Le TP demande une autre équipe ; une relecture entre les deux membres de ChargeSlot peut s'y ajouter.
+**État : NON RÉALISÉE.** Ce document est un support à remplir, pas une preuve de revue. Le TP demande une autre équipe ; une relecture entre les quatre membres de ChargeSlot peut s'y ajouter. Suivi : [issue #13](https://github.com/KhOussamaa/chargeslot/issues/13), milestone `4-transition-release`.
 
-Équipe évaluée : __________  
-Membres : __________  
+Équipe évaluée : ChargeSlot (groupe RT4/2)  
+Membres : Khediri Oussema, Rahmouni Mohamed Aziz, Yahyaoui Baha Eddine, Amdouni Ghaith  
 Équipe évaluatrice et noms : __________  
 Date réelle : __________  
 Commit / tag examiné : __________  
@@ -11,8 +11,8 @@ Environnement de test : __________
 
 ## Procédure
 
-1. Donner à l'autre équipe les sources, le README et les fiches UC, ou l'accès au dépôt après publication.
-2. Lui faire lancer `mvnw.cmd clean verify` et démarrer l'application.
+1. Donner à l'autre équipe les sources, le README et les fiches UC, ou l'accès au dépôt (https://github.com/KhOussamaa/chargeslot, tag `v1.0.0`).
+2. Lui faire lancer `mvnw.cmd clean verify` (Windows) ou `./mvnw clean verify` (Linux/macOS) et démarrer l'application.
 3. Lui faire suivre DEMONSTRATION.md et examiner la cohérence diagrammes/code.
 4. Recueillir ses remarques réelles ci-dessous ; créer un ticket par correction nécessaire.
 5. Corriger, relancer les tests et faire confirmer les corrections bloquantes.
@@ -34,7 +34,7 @@ Environnement de test : __________
 | Notification simulée clairement annoncée | | |
 | Tests unitaires, intégration et concurrence | | |
 | Diagrammes PlantUML fidèles aux classes | | |
-| Tickets, branches, CI et tags visibles après publication | | |
+| Tickets, branches, PR, CI et tags visibles sur GitHub | | |
 
 ## Remarques à traiter
 
