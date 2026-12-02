@@ -254,7 +254,7 @@ La plateforme réduit l'attente, améliore l'utilisation des bornes et rend la r
 </tr>
 </tbody>
 </table>
-<p>Chaque PR contient <code>Closes #n</code> : sa fusion ferme l'issue du UC. Les fusions utilisent des merge commits, ce qui garde l'historique de chaque branche visible. L'interface web et les tests d'intégration complets ont été fusionnés par la <a href="https://github.com/KhOussamaa/chargeslot/pull/14">PR #14</a> (Transition).</p>
+<p>Chaque PR contient <code>Closes #n</code> : sa fusion ferme l'issue du UC. Les fusions utilisent des merge commits, ce qui garde l'historique de chaque branche visible. Les 32 tests d'intégration de <code>ReservationIntegrationTest</code> sont arrivés avec UC6 (<a href="https://github.com/KhOussamaa/chargeslot/pull/12">PR #12</a>) ; l'interface web de démonstration a été fusionnée par la <a href="https://github.com/KhOussamaa/chargeslot/pull/14">PR #14</a> (Transition).</p>
 <h2>8. Validation et Definition of Done</h2>
 <p>Les tests sont dérivés des scénarios UC : nominal valide, alternatives métier, refus d'accès et absence d'effet secondaire en cas d'échec. Les résultats locaux réellement mesurés figurent dans <a href="VALIDATION.html">VALIDATION.md</a>.</p>
 <p>Un UC est terminé pour la remise lorsque ses critères sont satisfaits, ses tests passent, son ticket et sa branche existent, la CI distante est verte, les diagrammes correspondent au code et la revue a été effectuée. La chaîne demandée est <strong>UC → ticket → branche → classes → tests</strong>.</p>

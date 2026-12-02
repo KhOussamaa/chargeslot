@@ -76,8 +76,8 @@ Le 25 novembre, la CI échouait sur les branches UC1, UC2, UC4, UC5, UC6 et inte
 | Jalon | Commit de `main` | Run GitHub Actions | Résultat |
 |---|---|---|---|
 | `v0.1-elaboration` (UC3 + UC2) | `70a68f1` | [46777254840](https://github.com/KhOussamaa/chargeslot/actions/runs/46777254840) | Succès (27 tests) |
-| `v0.2-construction` (six UC) | `beb2d6e` | [46778059962](https://github.com/KhOussamaa/chargeslot/actions/runs/46778059962) | Succès (27 tests) |
-| PR #14 (interface + tests d'intégration complets) | - | [46778270786](https://github.com/KhOussamaa/chargeslot/actions/runs/46778270786) | Succès (59 tests) |
+| `v0.2-construction` (six UC ; ReservationIntegrationTest livré avec UC6) | `beb2d6e` | [46778059962](https://github.com/KhOussamaa/chargeslot/actions/runs/46778059962) | Succès (59 tests) |
+| PR #14 (interface web de démonstration) | - | [46778270786](https://github.com/KhOussamaa/chargeslot/actions/runs/46778270786) | Succès (59 tests) |
 
 Le run de l'état final (`v1.0.0`) est indiqué dans le compte rendu.
 
