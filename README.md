@@ -6,21 +6,17 @@ Application locale de réservation de bornes de recharge. Les six cas d'utilisat
 
 Prérequis : **JDK 21**. Une connexion Internet est nécessaire pour la première compilation ; Maven est fourni sous forme de wrapper. Aucun serveur de base de données à installer.
 
-Ouvrir PowerShell **dans le dossier `chargeslot`** extrait de l'archive :
+Cloner le dépôt puis compiler, tester et lancer (PowerShell) :
 
 ```powershell
+git clone https://github.com/KhOussamaa/chargeslot.git
+cd chargeslot
 java -version
-java -jar .\chargeslot.jar
-```
-
-Ouvrir ensuite **http://127.0.0.1:8080**. Arrêter avec `Ctrl+C` dans ce terminal.
-
-Le JAR fourni est déjà compilé. Pour reconstruire les sources et exécuter les tests :
-
-```powershell
 .\mvnw.cmd --batch-mode --no-transfer-progress clean verify
 java -jar .\target\chargeslot-1.0.0.jar
 ```
+
+Ouvrir ensuite **http://127.0.0.1:8080**. Arrêter avec `Ctrl+C` dans ce terminal.
 
 Sous Linux/macOS : `chmod +x mvnw`, puis `./mvnw clean verify` et `java -jar target/chargeslot-1.0.0.jar`.
 
@@ -45,15 +41,22 @@ Au premier démarrage, les données comprennent deux stations, cinq connecteurs 
 - [Architecture et règles métier](docs/architecture.md).
 - [Diagrammes](docs/diagrams/index.html) : sources PlantUML, SVG et PNG déjà générés.
 - [Démonstration guidée](docs/DEMONSTRATION.md).
-- [Guide Git et GitHub à faire soi-même](docs/GITHUB-PAS-A-PAS.md).
+- [Guide Git et GitHub](docs/GITHUB-PAS-A-PAS.md) : procédure suivie pour les tickets, branches, PR, milestones et tags.
 - [Grille de revue par une autre équipe](docs/REVUE-CROISEE.md).
 - [Résultats de validation locale](docs/VALIDATION.md).
 
-## Ce qui est livré et ce qui reste humain
+## Équipe et suivi du projet
 
-Le code, les tests, l'interface, les diagrammes et la documentation sont fournis localement. Le workflow `.github/workflows/ci.yml` est préparé **sans publication ni exécution sur GitHub**. Aucun dépôt, ticket, branche, tag ou milestone n'a été créé à ta place.
+Groupe RT4/2 (INSAT) : **Khediri Oussema, Rahmouni Mohamed Aziz, Yahyaoui Baha Eddine, Amdouni Ghaith**.
 
-Il reste à suivre le guide GitHub, constater la CI distante verte, puis faire réaliser et signer la revue par une **autre équipe**. La grille livrée n'est pas une revue déjà effectuée. Les validations pédagogiques LCO/LCA/IOC/Release ne sont pas présumées acquises.
+| Phase UP | Milestone | Tag | État |
+|---|---|---|---|
+| Inception | `1-inception-lco` | `v0.0-inception` | Fermé |
+| Élaboration (UC2 + UC3) | `2-elaboration-lca` | `v0.1-elaboration` | Fermé, CI verte |
+| Construction (UC1, UC4, UC5, UC6) | `3-construction-ioc` | `v0.2-construction` | Fermé, CI verte |
+| Transition | `4-transition-release` | `v1.0.0` | Ouvert : revue par une autre équipe ([issue #13](https://github.com/KhOussamaa/chargeslot/issues/13)) |
+
+Chaque UC a son issue, sa branche `feature/ucNN-...` et sa pull request (#7 à #12). La CI GitHub Actions (`.github/workflows/ci.yml`) compile et exécute les 59 tests à chaque push et pull request. La grille [REVUE-CROISEE.md](docs/REVUE-CROISEE.md) n'est pas une revue déjà effectuée : elle doit être remplie par l'autre équipe.
 
 ## Architecture
 
@@ -73,10 +76,10 @@ Les données H2 sont conservées dans `data/` relativement au dossier où l'appl
 Pour une démonstration vierge qui disparaît à l'arrêt :
 
 ```powershell
-java -jar .\chargeslot.jar '--spring.datasource.url=jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1'
+java -jar .\target\chargeslot-1.0.0.jar '--spring.datasource.url=jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1'
 ```
 
-Pour changer de port : `java -jar .\chargeslot.jar --server.port=8081`.
+Pour changer de port : `java -jar .\target\chargeslot-1.0.0.jar --server.port=8081`.
 
 ## API principale
 

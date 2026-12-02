@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FAFCF8
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+hide empty members
+title Classes applicatives - vue centrée sur UC2 et UC3
+
+class ReservationController {
+  + create(request, auth) : ResponseEntity<ReservationView>
+}
+class ReservationService {
+  + create(request, actor) : ReservationView
+  + cancel(id, actor) : ReservationView
+}
+class ConflictContextFactory {
+  + create(connector, vehicle, start, end, power) : ConflictContext
+}
+class ConflictEngine {
+  + detect(context) : List<Conflict>
+  + requireNoConflicts(context)
+}
+interface ConflictPolicy {
+  + check(context) : List<Conflict>
+}
+class Conflict <<record>> {
+  code : String
+  message : String
+  availablePowerKw : BigDecimal
+}
+class OverlapPolicy
+class CompatibilityPolicy
+class MaintenancePolicy
+class PowerCapacityPolicy
+interface StationRepository {
+  + lockById(id) : Optional<ChargingStation>
+}
+interface ConnectorRepository
+interface ReservationRepository {
+  + findOverlapping(stationId, start, end)
+  + saveAndFlush(reservation)
+}
+
+ReservationController --> ReservationService
+ReservationService --> StationRepository : verrou PESSIMISTIC_WRITE
+ReservationService --> ConnectorRepository
+ReservationService --> ReservationRepository
+ReservationService --> ConflictContextFactory
+ReservationService --> ConflictEngine
+ConflictEngine o-- "4" ConflictPolicy
+ConflictEngine ..> Conflict
+ConflictPolicy <|.. OverlapPolicy
+ConflictPolicy <|.. CompatibilityPolicy
+ConflictPolicy <|.. MaintenancePolicy
+ConflictPolicy <|.. PowerCapacityPolicy
+note bottom of ConflictPolicy
+  Patron Strategy : chaque règle de conflit
+  est une stratégie indépendante et testable.
+end note
+@enduml

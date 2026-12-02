@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FAFCF8
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+autonumber
+title UC2 - réservation et gestion des conflits (vue synthétique)
+actor Conducteur
+participant ReservationController as Controller
+participant ReservationService as Service
+participant ConflictEngine as Engine
+database "Repositories JPA" as Data
+
+Conducteur -> Controller : POST /api/reservations
+Controller -> Service : create(request, actor)
+activate Service
+Service -> Data : verrouiller la station\net charger le contexte
+Data --> Service : contexte métier
+Service -> Engine : requireNoConflicts(context)
+note right of Engine : 4 stratégies de conflit
+alt au moins un conflit
+  Engine --> Service : ApiException
+  Service --> Controller : rollback + motifs
+  Controller --> Conducteur : 409 Conflict
+else demande valide
+  Engine --> Service : aucun conflit
+  Service -> Data : saveAndFlush(CONFIRMED)
+  Data --> Service : réservation identifiée
+  Service -> Service : publier événement et COMMIT
+  note over Service, Data
+    Après commit : notification locale SENT ou FAILED.
+    Une panne de livraison conserve la réservation.
+  end note
+  Service --> Controller : ReservationView
+  Controller --> Conducteur : 201 Created + Location
+end
+deactivate Service
+@enduml

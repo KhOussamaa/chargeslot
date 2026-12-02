@@ -1,9 +1,10 @@
 # TP1 - Processus unifié et approches agiles
 
 **Projet : ChargeSlot**  
-**Membres : à compléter avec vos noms réels**  
-**Livraison locale : 25 novembre 2026**  
-**État : réalisation locale ; publication GitHub et revue externe à effectuer par l'équipe.**
+**Groupe RT4/2 - INSAT, Université de Carthage**  
+**Membres : Khediri Oussema, Rahmouni Mohamed Aziz, Yahyaoui Baha Eddine, Amdouni Ghaith**  
+**Dépôt : [github.com/KhOussamaa/chargeslot](https://github.com/KhOussamaa/chargeslot)**  
+**État au 2 décembre 2026 : six UC fusionnés dans `main` par pull request, CI GitHub Actions verte, tags `v0.0-inception` à `v1.0.0` posés, milestones 1 à 3 fermés. Reste : la revue croisée par une autre équipe ([issue #13](https://github.com/KhOussamaa/chargeslot/issues/13)).**
 
 ## 1. Vision en cinq lignes
 
@@ -55,7 +56,7 @@ Relations : UC2 inclut UC3 et UC5 ; UC4 inclut UC5. Les [fiches UC](use-cases.md
 
 ## 5. Trois itérations, quatre phases UP
 
-Il s'agit du plan de développement et des critères de validation, pas d'un historique Git inventé. La réalisation locale a été produite dans cette session ; l'équipe doit effectuer elle-même la traçabilité Git/GitHub selon le guide.
+Le tableau donne le plan et les critères de sortie de chaque phase ; la section 9 indique l'état réel de chaque jalon sur GitHub.
 
 | Itération | Phase(s) | Contenu et preuve attendue | Jalon |
 |---|---|---|---|
@@ -66,7 +67,7 @@ Il s'agit du plan de développement et des critères de validation, pas d'un his
 
 Pour Inception, un tag `v0.0-inception` est proposé afin que les quatre phases aient chacune un tag de jalon. Le sujet impose le nom `v0.1-elaboration` ; les autres noms sont des conventions du projet.
 
-Milestones à créer manuellement : `1-inception-lco`, `2-elaboration-lca`, `3-construction-ioc`, `4-transition-release`. Ne fermer LCA qu'après le passage réel de la CI distante ; ne déclarer la revue achevée qu'après retour d'une autre équipe.
+Milestones GitHub : `1-inception-lco`, `2-elaboration-lca`, `3-construction-ioc` (fermés) et `4-transition-release` (ouvert jusqu'à la revue par une autre équipe). LCA n'a été fermé qu'après une CI distante verte sur l'état UC2 + UC3.
 
 ## 6. Risque technique et architecture exécutable
 
@@ -82,16 +83,16 @@ Voir [l'architecture détaillée](architecture.md) et les [diagrammes rendus](di
 
 ## 7. Traçabilité des UC
 
-| UC | Ticket à créer | Branche à utiliser | Principaux éléments locaux | Vérification |
+| UC | Issue / PR | Branche | Principaux éléments | Vérification |
 |---|---|---|---|---|
-| UC1 | UC1 - Consulter les disponibilités | `feature/uc01-disponibilites` | AvailabilityController, CatalogService, ConflictEngine | Filtrage station/type, exclusion des conflits. |
-| UC2 | UC2 - Réserver un créneau | `feature/uc02-reservation` | ReservationController, ReservationService, Reservation, repositories | 201, persistance et statut CONFIRMED. |
-| UC3 | UC3 - Vérifier les conflits | `feature/uc03-conflits` | ConflictEngine et quatre stratégies | Tests unitaires des limites + conflit HTTP 409 + concurrence. |
-| UC4 | UC4 - Annuler une réservation | `feature/uc04-annulation` | CancellationController, ReservationService.cancel | Propriétaire/opérateur, statut CANCELLED, réutilisation du créneau. |
-| UC5 | UC5 - Notifications locales | `feature/uc05-notifications` | NotificationService, NotificationGateway, NotificationRepository | SENT, FAILED et réservation conservée. |
-| UC6 | UC6 - Gérer l'infrastructure | `feature/uc06-infrastructure` | InfrastructureController, InfrastructureService | Droits opérateur, maintenance, désactivation et capacité. |
+| UC1 | [#1](https://github.com/KhOussamaa/chargeslot/issues/1) / [#9](https://github.com/KhOussamaa/chargeslot/pull/9) | `feature/uc01-disponibilites` | AvailabilityController, CatalogService, ConflictEngine | Filtrage station/type, exclusion des conflits. |
+| UC2 | [#2](https://github.com/KhOussamaa/chargeslot/issues/2) / [#7](https://github.com/KhOussamaa/chargeslot/pull/7) | `feature/uc02-reservation` | ReservationController, ReservationService, Reservation, repositories | 201, persistance et statut CONFIRMED. |
+| UC3 | [#3](https://github.com/KhOussamaa/chargeslot/issues/3) / [#8](https://github.com/KhOussamaa/chargeslot/pull/8) | `feature/uc03-conflits` | ConflictEngine et quatre stratégies | Tests unitaires des limites + conflit HTTP 409 + concurrence. |
+| UC4 | [#4](https://github.com/KhOussamaa/chargeslot/issues/4) / [#10](https://github.com/KhOussamaa/chargeslot/pull/10) | `feature/uc04-annulation` | CancellationController, ReservationService.cancel | Propriétaire/opérateur, statut CANCELLED, réutilisation du créneau. |
+| UC5 | [#5](https://github.com/KhOussamaa/chargeslot/issues/5) / [#11](https://github.com/KhOussamaa/chargeslot/pull/11) | `feature/uc05-notifications` | NotificationService, NotificationGateway, NotificationRepository | SENT, FAILED et réservation conservée. |
+| UC6 | [#6](https://github.com/KhOussamaa/chargeslot/issues/6) / [#12](https://github.com/KhOussamaa/chargeslot/pull/12) | `feature/uc06-infrastructure` | InfrastructureController, InfrastructureService | Droits opérateur, maintenance, désactivation et capacité. |
 
-Le code préparé localement ne constitue pas une preuve de ticket, branche ou PR déjà créé. Le [guide GitHub](GITHUB-PAS-A-PAS.md) donne une procédure d'import progressive et honnête des fichiers.
+Chaque PR contient `Closes #n` : sa fusion ferme l'issue du UC. Les fusions utilisent des merge commits, ce qui garde l'historique de chaque branche visible. L'interface web et les tests d'intégration complets ont été fusionnés par la [PR #14](https://github.com/KhOussamaa/chargeslot/pull/14) (Transition).
 
 ## 8. Validation et Definition of Done
 
@@ -99,7 +100,7 @@ Les tests sont dérivés des scénarios UC : nominal valide, alternatives métie
 
 Un UC est terminé pour la remise lorsque ses critères sont satisfaits, ses tests passent, son ticket et sa branche existent, la CI distante est verte, les diagrammes correspondent au code et la revue a été effectuée. La chaîne demandée est **UC → ticket → branche → classes → tests**.
 
-Le code et les tests locaux sont disponibles. L'exécution GitHub, les tags/milestones, l'identification réelle des membres et la revue par une autre équipe restent à effectuer par les personnes concernées.
+Ces critères sont satisfaits pour les six UC, sauf la revue par une autre équipe, suivie par l'[issue #13](https://github.com/KhOussamaa/chargeslot/issues/13).
 
 ## 9. Vérification des consignes du sujet
 
@@ -109,14 +110,14 @@ Le code et les tests locaux sont disponibles. L'exécution GitHub, les tags/mile
 | Vision en cinq lignes et acteurs | Sections 1 et 2. |
 | Liste et priorisation sur trois critères | Sections 3 et 4. |
 | Trois itérations, quatre phases et jalons | Section 5. |
-| Dépôt, tableau, tickets, milestones, branches et tags | Procédure préparée ; à exécuter manuellement sur Git/GitHub. |
-| Diagramme de cas d'utilisation en PlantUML | `diagrams/use-cases.puml`, SVG et PNG ; commit à faire. |
-| Architecture de bout en bout et premier test en CI | Code + ElaborationIntegrationTest ; local vérifié, CI distante à lancer soi-même. |
-| Tag v0.1-elaboration et fermeture du milestone | À faire après preuve de CI distante verte. |
-| Classes et séquence dérivées d'une fiche UC | `classes.puml`, `classes-architecture.puml`, `reservation-sequence.puml`. |
+| Dépôt, tableau, tickets, milestones, branches et tags | Fait : issues #1 à #6 fermées par les PR #7 à #12, six branches UC, quatre milestones, tags `v0.0-inception`, `v0.1-elaboration`, `v0.2-construction`, `v1.0.0`. |
+| Diagramme de cas d'utilisation en PlantUML | Fait : `diagrams/use-cases.puml`, SVG et PNG committés sur `main`. |
+| Architecture de bout en bout et premier test en CI | Fait : ElaborationIntegrationTest vert sur GitHub Actions ([run 46777254840](https://github.com/KhOussamaa/chargeslot/actions/runs/46777254840)). |
+| Tag v0.1-elaboration et fermeture du milestone | Fait : tag sur `70a68f1` (UC2 + UC3, CI verte), milestone `2-elaboration-lca` fermé. |
+| Classes et séquence dérivées d'une fiche UC | `classes.puml`, `classes-application.puml`, `classes-architecture.puml`, `sequence-reservation.puml`, `reservation-sequence.puml`. |
 | Implémentation en couches | Packages controller, dto, service, domain, repository, exception. |
 | Tests unitaires et intégration du nominal | ConflictPoliciesTest, ElaborationIntegrationTest et ReservationIntegrationTest. |
-| Revue croisée par une autre équipe | Grille prête ; vraie revue à réaliser. |
+| Revue croisée par une autre équipe | À réaliser : grille prête, [issue #13](https://github.com/KhOussamaa/chargeslot/issues/13), milestone 4 ouvert. |
 
 ## 10. Sources et décisions
 
