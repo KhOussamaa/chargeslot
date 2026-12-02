@@ -92,7 +92,7 @@ Voir [l'architecture détaillée](architecture.md) et les [diagrammes rendus](di
 | UC5 | [#5](https://github.com/KhOussamaa/chargeslot/issues/5) / [#11](https://github.com/KhOussamaa/chargeslot/pull/11) | `feature/uc05-notifications` | NotificationService, NotificationGateway, NotificationRepository | SENT, FAILED et réservation conservée. |
 | UC6 | [#6](https://github.com/KhOussamaa/chargeslot/issues/6) / [#12](https://github.com/KhOussamaa/chargeslot/pull/12) | `feature/uc06-infrastructure` | InfrastructureController, InfrastructureService | Droits opérateur, maintenance, désactivation et capacité. |
 
-Chaque PR contient `Closes #n` : sa fusion ferme l'issue du UC. Les fusions utilisent des merge commits, ce qui garde l'historique de chaque branche visible. L'interface web et les tests d'intégration complets ont été fusionnés par la [PR #14](https://github.com/KhOussamaa/chargeslot/pull/14) (Transition).
+Chaque PR contient `Closes #n` : sa fusion ferme l'issue du UC. Les fusions utilisent des merge commits, ce qui garde l'historique de chaque branche visible. Les 32 tests d'intégration de `ReservationIntegrationTest` sont arrivés avec UC6 ([PR #12](https://github.com/KhOussamaa/chargeslot/pull/12)) ; l'interface web de démonstration a été fusionnée par la [PR #14](https://github.com/KhOussamaa/chargeslot/pull/14) (Transition).
 
 ## 8. Validation et Definition of Done
 
