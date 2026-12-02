@@ -20,7 +20,6 @@ Ouvrir ensuite **http://127.0.0.1:8080**. Arrêter avec `Ctrl+C` dans ce termina
 
 Sous Linux/macOS : `chmod +x mvnw`, puis `./mvnw clean verify` et `java -jar target/chargeslot-1.0.0.jar`.
 
-Alternative PowerShell : `powershell -ExecutionPolicy Bypass -File .\scripts\start.ps1`. L'option Bypass s'applique uniquement au processus lancé ; elle ne modifie pas la politique globale de Windows.
 
 ## Comptes pédagogiques
 
@@ -39,11 +38,8 @@ Au premier démarrage, les données comprennent deux stations, cinq connecteurs 
 - [Rapport du TP](docs/rapport-tp.md) : vision, périmètre, priorités, phases, jalons et couverture des consignes.
 - [Fiches des six UC](docs/use-cases.md) : scénarios, alternatives et critères d'acceptation.
 - [Architecture et règles métier](docs/architecture.md).
-- [Diagrammes](docs/diagrams/index.html) : sources PlantUML, SVG et PNG déjà générés.
-- [Démonstration guidée](docs/DEMONSTRATION.md).
-- [Guide Git et GitHub](docs/GITHUB-PAS-A-PAS.md) : procédure suivie pour les tickets, branches, PR, milestones et tags.
+- [Diagrammes](docs/diagrams/) : sources PlantUML (`.puml`) et rendus PNG/SVG des cas d'utilisation, classes et séquences.
 - [Grille de revue par une autre équipe](docs/REVUE-CROISEE.md).
-- [Résultats de validation locale](docs/VALIDATION.md).
 
 ## Équipe et suivi du projet
 
@@ -104,15 +100,13 @@ Corps de réservation : `driverId`, `vehicleId`, `connectorId`, `startAt`, `endA
 
 Réponses : `201` réservation créée, `400` données invalides, `401` authentification requise, `403` droit/CSRF, `404` ressource absente, `409` conflit métier. Une puissance insuffisante renvoie `availablePowerKw` et une proposition ; elle n'est jamais réduite silencieusement.
 
-## Tests et démonstration automatisée
+## Tests
 
 ```powershell
 .\mvnw.cmd verify
-# Dans un deuxième terminal, application déjà démarrée :
-powershell -ExecutionPolicy Bypass -File .\scripts\demo-api.ps1
 ```
 
-Les tests couvrent le scénario nominal de bout en bout, les conflits, les annulations, les droits, l'échec des notifications et les accès concurrents. Voir `docs/VALIDATION.md` pour le résultat réellement obtenu.
+59 tests (26 unitaires des politiques de conflit, 1 test d'intégration d'Élaboration, 32 tests d'intégration) couvrent le scénario nominal de bout en bout, les conflits, les annulations, les droits, l'échec des notifications et les accès concurrents. Ils sont exécutés par la CI GitHub Actions à chaque push et pull request ([historique des runs](https://github.com/KhOussamaa/chargeslot/actions)).
 
 ## Limites assumées du TP
 

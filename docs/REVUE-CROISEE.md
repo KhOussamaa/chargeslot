@@ -13,7 +13,7 @@ Environnement de test : __________
 
 1. Donner à l'autre équipe les sources, le README et les fiches UC, ou l'accès au dépôt (https://github.com/KhOussamaa/chargeslot, tag `v1.0.0`).
 2. Lui faire lancer `mvnw.cmd clean verify` (Windows) ou `./mvnw clean verify` (Linux/macOS) et démarrer l'application.
-3. Lui faire suivre DEMONSTRATION.md et examiner la cohérence diagrammes/code.
+3. Lui faire tester l'interface (comptes du README) et examiner la cohérence diagrammes/code.
 4. Recueillir ses remarques réelles ci-dessous ; créer un ticket par correction nécessaire.
 5. Corriger, relancer les tests et faire confirmer les corrections bloquantes.
 
