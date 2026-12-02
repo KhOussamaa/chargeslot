@@ -79,7 +79,7 @@ La puissance requise doit être compatible avec le véhicule, le connecteur et l
 
 Les notifications sont déclenchées après commit dans une transaction distincte. L'échec de l'adaptateur est enregistré comme FAILED ; la réservation reste valide. Le fonctionnement local est une simulation explicite d'un fournisseur de notifications.
 
-Voir [l'architecture détaillée](architecture.md) et les [diagrammes rendus](diagrams/index.html).
+Voir [l'architecture détaillée](architecture.md) et les [diagrammes](diagrams/).
 
 ## 7. Traçabilité des UC
 
@@ -96,7 +96,7 @@ Chaque PR contient `Closes #n` : sa fusion ferme l'issue du UC. Les fusions util
 
 ## 8. Validation et Definition of Done
 
-Les tests sont dérivés des scénarios UC : nominal valide, alternatives métier, refus d'accès et absence d'effet secondaire en cas d'échec. Les résultats locaux réellement mesurés figurent dans [VALIDATION.md](VALIDATION.md).
+Les tests sont dérivés des scénarios UC : nominal valide, alternatives métier, refus d'accès et absence d'effet secondaire en cas d'échec. Les 59 tests sont exécutés par la CI GitHub Actions à chaque push et pull request ; les runs de chaque jalon sont cités dans le compte rendu.
 
 Un UC est terminé pour la remise lorsque ses critères sont satisfaits, ses tests passent, son ticket et sa branche existent, la CI distante est verte, les diagrammes correspondent au code et la revue a été effectuée. La chaîne demandée est **UC → ticket → branche → classes → tests**.
 
@@ -121,6 +121,6 @@ Ces critères sont satisfaits pour les six UC, sauf la revue par une autre équi
 
 ## 10. Sources et décisions
 
-Le sujet du TP et le document de transmission d'origine sont conservés dans `references/`. Les consignes du sujet servent de critères ; le document de transmission sert de proposition fonctionnelle. Les choix Java/Spring/H2, interface locale, comptes de démonstration et notifications simulées relèvent de la réalisation.
+Les consignes du sujet servent de critères ; le document de transmission initial a servi de proposition fonctionnelle. Les choix Java/Spring/H2, interface locale, comptes de démonstration et notifications simulées relèvent de la réalisation.
 
 Évolutions par rapport au README initial : `vehicleId` référence un véhicule persisté au lieu de croire les limites envoyées par le client ; authentification et CSRF ; verrou de station pour la concurrence ; calcul exact du pic électrique ; fiches des six UC ; revue externe distinguée de la relecture entre membres.

@@ -78,4 +78,4 @@ L'écoute est limitée à la boucle locale. Ces comptes prédéfinis et HTTP loc
 - [Spring Framework - événements transactionnels](https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html).
 - [PlantUML - ligne de commande](https://plantuml.com/command-line).
 
-Ces références expliquent les mécanismes employés ; la preuve locale de fonctionnement est fournie par les tests exécutés et décrits dans VALIDATION.md.
+Ces références expliquent les mécanismes employés ; la preuve de fonctionnement est fournie par les tests exécutés en CI (GitHub Actions).
